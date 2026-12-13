@@ -1,0 +1,36 @@
+name: GateKeeper CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - api-management-service
+          - smart-gateway-service
+          - analytics-service
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Make Maven Wrapper executable
+        run: chmod +x ${{ matrix.service }}/mvnw
+
+      - name: Run unit and controller tests
+        working-directory: ${{ matrix.service }}
+        run: ./mvnw test -Dtest="!*ApplicationTests"

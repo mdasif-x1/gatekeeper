@@ -1,0 +1,17 @@
+target/
+.idea/
+*.iml
+.vscode/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Local-only documentation and course assets
+docs/production-readiness/
+docs/GateKeeper-*.md
+docs/implementation-guide/09-interview-questions.md
+GateKeeper_Last_6_Project_Lectures_Analysis.md
+Spring-Framework-Full-Course-main.zip
