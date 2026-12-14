@@ -9,7 +9,7 @@ class ProductionConfigValidatorTest {
 
     private MockEnvironment validProdEnv() {
         return new MockEnvironment()
-                .withProperty("spring.data.mongodb.uri", "mongodb://mongo:27017/gatekeeper_analytics")
+                .withProperty("spring.mongodb.uri", "mongodb://mongo:27017/gatekeeper_analytics")
                 .withProperty("spring.kafka.bootstrap-servers", "kafka:9092")
                 .withProperty("security.jwt.secret", "12345678901234567890123456789012");
     }
@@ -22,7 +22,7 @@ class ProductionConfigValidatorTest {
     @Test
     void missingOrBlankProperties_failWithEnvVarName() {
         String[][] cases = {
-                {"spring.data.mongodb.uri", "GATEKEEPER_MONGO_URI"},
+                {"spring.mongodb.uri", "GATEKEEPER_MONGO_URI"},
                 {"spring.kafka.bootstrap-servers", "GATEKEEPER_KAFKA_SERVERS"},
                 {"security.jwt.secret", "GATEKEEPER_JWT_SECRET"}
         };

@@ -15,7 +15,7 @@ public class ProductionConfigValidator {
     private static final int MIN_JWT_SECRET_BYTES = 32;
 
     private static final Map<String, String> REQUIRED_PROPERTIES = Map.of(
-            "spring.data.mongodb.uri", "GATEKEEPER_MONGO_URI",
+            "spring.mongodb.uri", "GATEKEEPER_MONGO_URI",
             "spring.kafka.bootstrap-servers", "GATEKEEPER_KAFKA_SERVERS",
             "security.jwt.secret", "GATEKEEPER_JWT_SECRET"
     );
