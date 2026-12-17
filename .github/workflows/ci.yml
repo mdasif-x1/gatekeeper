@@ -31,6 +31,25 @@ jobs:
       - name: Make Maven Wrapper executable
         run: chmod +x ${{ matrix.service }}/mvnw
 
+      - name: Verify Java 21 and Maven Wrapper versions
+        working-directory: ${{ matrix.service }}
+        run: |
+          java -version
+          java -version 2>&1 | grep -q 'version "21\.'
+          ./mvnw -version
+
+      # *ApplicationTests boot the full Spring context requiring live MySQL, Redis, Kafka, and MongoDB.
       - name: Run unit and controller tests
         working-directory: ${{ matrix.service }}
         run: ./mvnw test -Dtest="!*ApplicationTests"
+
+      - name: Package service JAR
+        working-directory: ${{ matrix.service }}
+        run: ./mvnw package -DskipTests
+
+      - name: Upload Surefire test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports-${{ matrix.service }}
+          path: ${{ matrix.service }}/target/surefire-reports/**
