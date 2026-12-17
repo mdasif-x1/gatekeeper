@@ -33,9 +33,9 @@ class RateLimitServiceTest {
         route.setRouteId("orders");
         route.setRequestsPerMinute(2);
 
-        when(redisTemplate.execute(any(RedisScript.class), anyList(), any()))
-                .thenReturn("1:60")
-                .thenReturn("3:45")
+        when(redisTemplate.execute(any(RedisScript.class), anyList(), any(), any(), any(), any()))
+                .thenReturn("1:1:0")
+                .thenReturn("0:0:45")
                 .thenThrow(new RuntimeException("Redis down"));
 
         RateLimitResult allowed = service.check(route, "127.0.0.1");
